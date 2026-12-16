@@ -4,6 +4,8 @@ name: enable-pages
 # gh-pages branch (root). Needs pages: write, which the push token does not
 # have, so it runs with the repository token instead.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
