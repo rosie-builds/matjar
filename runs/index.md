@@ -1,10 +1,13 @@
 # Recent runs
 
-Written by the CI status workflow at 2026-12-16T08:58:05Z, trigger `workflow_run`.
+Written by the CI status workflow at 2026-12-16T08:59:11Z, trigger `push`.
 
 | run | workflow | event | status | conclusion | ref | created |
 | --- | --- | --- | --- | --- | --- | --- |
-| [49758638567](https://github.com/rosie-builds/matjar/actions/runs/49758638567) | CI status | workflow_run | in_progress |  | main | 2026-12-16T08:58:01Z |
+| [49758824847](https://github.com/rosie-builds/matjar/actions/runs/49758824847) | CI status | push | in_progress |  | main | 2026-12-16T08:59:07Z |
+| [49758824762](https://github.com/rosie-builds/matjar/actions/runs/49758824762) | deploy-pages | push | in_progress |  | main | 2026-12-16T08:59:07Z |
+| [49758824749](https://github.com/rosie-builds/matjar/actions/runs/49758824749) | android-apk | push | in_progress |  | main | 2026-12-16T08:59:07Z |
+| [49758638567](https://github.com/rosie-builds/matjar/actions/runs/49758638567) | CI status | workflow_run | completed | success | main | 2026-12-16T08:58:01Z |
 | [49758591437](https://github.com/rosie-builds/matjar/actions/runs/49758591437) | android-apk | push | in_progress |  | main | 2026-12-16T08:57:44Z |
 | [49758591402](https://github.com/rosie-builds/matjar/actions/runs/49758591402) | enable-pages | push | completed | failure | main | 2026-12-16T08:57:44Z |
 | [49758591339](https://github.com/rosie-builds/matjar/actions/runs/49758591339) | CI status | push | completed | success | main | 2026-12-16T08:57:44Z |
@@ -21,6 +24,3 @@ Written by the CI status workflow at 2026-12-16T08:58:05Z, trigger `workflow_run
 | [49757698230](https://github.com/rosie-builds/matjar/actions/runs/49757698230) | CI status | workflow_run | completed | success | main | 2026-12-16T08:52:33Z |
 | [49757681727](https://github.com/rosie-builds/matjar/actions/runs/49757681727) | deploy-pages | push | completed | success | main | 2026-12-16T08:52:28Z |
 | [49757681507](https://github.com/rosie-builds/matjar/actions/runs/49757681507) | enable-pages | push | completed | success | main | 2026-12-16T08:52:28Z |
-| [49757681489](https://github.com/rosie-builds/matjar/actions/runs/49757681489) | android-apk | push | completed | success | main | 2026-12-16T08:52:28Z |
-| [49757681457](https://github.com/rosie-builds/matjar/actions/runs/49757681457) | CI status | push | completed | success | main | 2026-12-16T08:52:28Z |
-| [49757649436](https://github.com/rosie-builds/matjar/actions/runs/49757649436) | CI status | push | completed | success | main | 2026-12-16T08:52:16Z |
