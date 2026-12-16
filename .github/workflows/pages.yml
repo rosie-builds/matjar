@@ -1,0 +1,89 @@
+name: pages
+
+# Build the store and deploy it to GitHub Pages with the repository token.
+# configure-pages runs with enablement: true, which is the only way this account
+# can turn Pages on without a personal token that has Pages permission.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build for GitHub Pages
+        run: npm run build
+        env:
+          VITE_BASE: ./
+
+      - run: touch dist/.nojekyll
+
+      - name: Configure Pages (enablement)
+        id: cfg
+        continue-on-error: true
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload Pages artifact
+        id: up
+        continue-on-error: true
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to Pages
+        id: dep
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Record the result
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -uo pipefail
+          {
+            echo "# Pages attempt"
+            echo
+            echo "- configure-pages outcome: ${{ steps.cfg.outcome }}"
+            echo "- base_url: ${{ steps.cfg.outputs.base_url }}"
+            echo "- upload-pages-artifact outcome: ${{ steps.up.outcome }}"
+            echo "- deploy-pages outcome: ${{ steps.dep.outcome }}"
+            echo "- deploy-pages page_url: ${{ steps.dep.outputs.page_url }}"
+            echo
+            echo "## get /pages"
+            echo '```'
+            curl -s -w '\nHTTP %{http_code}\n' -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$REPO/pages"
+            echo '```'
+          } > /tmp/pages.md
+          cat /tmp/pages.md
+          mkdir -p "$RUNNER_TEMP/pg" && cd "$RUNNER_TEMP/pg"
+          git init -q
+          git config user.name "Pages setup"
+          git config user.email "pages-setup@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
+          if git fetch -q origin pages-status 2>/dev/null; then git checkout -q -B pages-status FETCH_HEAD; else git checkout -q -b pages-status; fi
+          cp /tmp/pages.md pages.md
+          git add pages.md
+          git commit -q -m "Pages attempt result" || true
+          git push -q origin pages-status
