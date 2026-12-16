@@ -1,14 +1,14 @@
 # Recent runs
 
-Written by the CI status workflow at 2026-12-16T08:54:18Z, trigger `push`.
+Written by the CI status workflow at 2026-12-16T08:54:28Z, trigger `workflow_run`.
 
 | run | workflow | event | status | conclusion | ref | created |
 | --- | --- | --- | --- | --- | --- | --- |
-| [49757991286](https://github.com/rosie-builds/matjar/actions/runs/49757991286) | CI status | workflow_run | pending |  | main | 2026-12-16T08:54:15Z |
+| [49757991286](https://github.com/rosie-builds/matjar/actions/runs/49757991286) | CI status | workflow_run | in_progress |  | main | 2026-12-16T08:54:15Z |
 | [49757989750](https://github.com/rosie-builds/matjar/actions/runs/49757989750) | deploy-pages | push | in_progress |  | main | 2026-12-16T08:54:15Z |
 | [49757989211](https://github.com/rosie-builds/matjar/actions/runs/49757989211) | android-apk | push | in_progress |  | main | 2026-12-16T08:54:15Z |
-| [49757989173](https://github.com/rosie-builds/matjar/actions/runs/49757989173) | enable-pages | push | in_progress |  | main | 2026-12-16T08:54:15Z |
-| [49757989123](https://github.com/rosie-builds/matjar/actions/runs/49757989123) | CI status | push | in_progress |  | main | 2026-12-16T08:54:15Z |
+| [49757989173](https://github.com/rosie-builds/matjar/actions/runs/49757989173) | enable-pages | push | completed | success | main | 2026-12-16T08:54:15Z |
+| [49757989123](https://github.com/rosie-builds/matjar/actions/runs/49757989123) | CI status | push | completed | success | main | 2026-12-16T08:54:15Z |
 | [49757933941](https://github.com/rosie-builds/matjar/actions/runs/49757933941) | CI status | workflow_run | completed | success | main | 2026-12-16T08:53:56Z |
 | [49757723778](https://github.com/rosie-builds/matjar/actions/runs/49757723778) | CI status | workflow_run | completed | success | main | 2026-12-16T08:52:42Z |
 | [49757698230](https://github.com/rosie-builds/matjar/actions/runs/49757698230) | CI status | workflow_run | completed | success | main | 2026-12-16T08:52:33Z |
