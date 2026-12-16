@@ -2,7 +2,8 @@ name: enable-pages
 
 # One-off: turn on GitHub Pages for this repository and point it at the
 # gh-pages branch (root). Needs pages: write, which the push token does not
-# have, so it runs with the repository token instead.
+# have, so it runs with the repository token instead, and records what the API
+# said on a pages-status branch (the push token cannot read Actions logs).
 on:
   push:
     branches: [main]
@@ -21,17 +22,52 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
         run: |
+          {
+            echo "# Pages setup"
+            echo
+            echo "## before"
+            echo '```'
+            curl -s -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$REPO/pages"
+            echo '```'
+            echo "## create"
+            echo '```'
+            curl -s -w '\nHTTP %{http_code}\n' -X POST \
+              -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' \
+              "https://api.github.com/repos/$REPO/pages" \
+              -d '{"source":{"branch":"gh-pages","path":"/"}}'
+            echo '```'
+            echo "## update"
+            echo '```'
+            curl -s -w '\nHTTP %{http_code}\n' -X PUT \
+              -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' \
+              "https://api.github.com/repos/$REPO/pages" \
+              -d '{"source":{"branch":"gh-pages","path":"/"}}'
+            echo '```'
+            echo "## build request"
+            echo '```'
+            curl -s -w '\nHTTP %{http_code}\n' -X POST -H "Authorization: Bearer $GH_TOKEN" \
+              "https://api.github.com/repos/$REPO/pages/builds"
+            echo '```'
+            echo "## after"
+            echo '```'
+            curl -s -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$REPO/pages"
+            echo '```'
+          } > /tmp/pages.md
+          cat /tmp/pages.md
+
+      - name: Record the result on a branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
           set -euo pipefail
-          echo "before:"; curl -s -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$REPO/pages" | head -c 300; echo
-          code=$(curl -s -o /tmp/create.json -w '%{http_code}' -X POST \
-            -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' \
-            "https://api.github.com/repos/$REPO/pages" \
-            -d '{"source":{"branch":"gh-pages","path":"/"}}')
-          echo "create: $code"; cat /tmp/create.json; echo
-          code=$(curl -s -o /tmp/update.json -w '%{http_code}' -X PUT \
-            -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' \
-            "https://api.github.com/repos/$REPO/pages" \
-            -d '{"source":{"branch":"gh-pages","path":"/"}}')
-          echo "update: $code"; cat /tmp/update.json; echo
-          echo "after:"; curl -s -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$REPO/pages" | head -c 500; echo
-          curl -s -X POST -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$REPO/pages/builds" | head -c 300
+          mkdir -p "$RUNNER_TEMP/pg" && cd "$RUNNER_TEMP/pg"
+          git init -q
+          git config user.name "Pages setup"
+          git config user.email "pages-setup@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
+          if git fetch -q origin pages-status 2>/dev/null; then git checkout -q -B pages-status FETCH_HEAD; else git checkout -q -b pages-status; fi
+          cp /tmp/pages.md pages.md
+          git add pages.md
+          git commit -q -m "Pages setup result" || true
+          git push -q origin pages-status
