@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">MATJAR</string>
+    <string name="title_activity_main">MATJAR</string>
+    <string name="package_name">com.rosiebuilds.matjar</string>
+    <string name="custom_url_scheme">com.rosiebuilds.matjar</string>
+</resources>
